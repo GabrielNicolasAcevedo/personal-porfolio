@@ -1,10 +1,19 @@
-import React from 'react'
+"use client"
+
+import { motion} from 'motion/react'
 
 const Home = () => {
   return (
-    <div>Home
+    <motion.section
+      initial={{opacity: 0}}
+      animate={{
+        opacity: 1,
+        transition: { delay:2.4, duration:0.4, ease: "easeIn"}
+      }}
+    >
+      Home
       
-    </div>
+    </motion.section>
   )
 }
 

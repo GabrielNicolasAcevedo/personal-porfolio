@@ -1,6 +1,8 @@
 import { Sometype_Mono } from "next/font/google";
 import "./globals.css";
 import MainNav from "@/components/MainNav.jsx";
+import PageTransition from "@/components/PageTransition.jsx";
+import RectangleTransition from "@/components/RectangleTransition.jsx";
 
 const sometypeMono = Sometype_Mono({
   variable: "--font-sometypeMono",
@@ -16,18 +18,21 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en"
     >
-      <body className={`${sometypeMono.variable} antialiased`}>
-        <div className="flex">
-          {/* Main Nav */}
-          <div className="hidden xl:flex w-[285px] h-screen bg-secondary shrink-0">
-            <MainNav />
-          </div>
+      <body className={`${sometypeMono.variable} antialiased overflow-hidden relative`}>
+        <RectangleTransition />
+        <PageTransition>
+          <div className="flex">
+            {/* Main Nav */}
+            <div className="hidden xl:flex w-[285px] h-screen bg-secondary shrink-0">
+              <MainNav />
+            </div>
 
-          <div className="w-full max-w-[1130px] px-[15px] mx-auto bg-pink-50/10">
-            <header>Header</header>
-            <div>{children}</div>
+            <div className="w-full max-w-[1130px] px-[15px] mx-auto">
+              <header>Header</header>
+              <div>{children}</div>
+            </div>
           </div>
-        </div>
+        </PageTransition>
       </body>
     </html>
   );

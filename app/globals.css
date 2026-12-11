@@ -20,6 +20,7 @@
   --color-tertiary-hover: #271f40;
  
 }
+
 /* fonts */
 @theme inline {
 --font-primary: var(--font-sometypeMono);
@@ -46,10 +47,10 @@ body {
 }
 
 .container {
-  @apply px-[15px]
+  @apply px-[15px];
 }
 
-
+/* btns */
 .btn {
   @apply flex items-center justify-center rounded-full cursor-pointer transition-all font-medium h-[56px];
 }
