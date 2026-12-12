@@ -4,7 +4,7 @@ const Pattern = () => {
     <div
       className="
         md:flex
-        absolute left-24 top-0
+        absolute inset-0 top-0
         w-full h-full
         bg-no-repeat bg-cover bg-center
         xl:bg-contain xl:-top-[110px]
