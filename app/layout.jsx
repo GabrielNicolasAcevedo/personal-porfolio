@@ -23,16 +23,17 @@ export default function RootLayout({ children }) {
       <body className={`${sometypeMono.variable} antialiased overflow-x-hidden xl:overflow-hidden relative`}>
         <Gradient />
         <RectangleTransition />
+
         <PageTransition>
-          <div className="flex">
+          <div className="flex h-dvh w-full">
             {/* Main Nav */}
-            <div className="hidden xl:flex w-[285px] h-screen bg-secondary shrink-0">
+            <div className="hidden xl:flex w-[285px] h-full bg-secondary shrink-0">
               <MainNav />
             </div>
 
-            <div className="w-full max-w-[1130px] px-[15px] mx-auto">
+            <div className="flex flex-col flex-1 min-w-0 min-h-0 w-full max-w-[1130px] px-[15px] mx-auto">
               <Header/>
-              <main className="pt-20 xl:pt-0">
+              <main className="flex-1 min-h-0 pt-10 xl:pt-0">
                 {children}
                 </main>
             </div>

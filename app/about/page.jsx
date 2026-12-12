@@ -7,6 +7,7 @@ import Stats from '@/components/Stats'
 import MyApproach from '@/components/MyApproach'
 import Info from '@/components/Info'
 import Journey from '@/components/Journey'
+import Skills from '@/components/Skills'
 
 
 const About = () => {
@@ -17,7 +18,7 @@ const About = () => {
         opacity: 1,
         transition: { delay: 2.4, duration: 0.4, ease: "easeIn" }
       }}
-      className='h-screen flex items-center'
+      className='min-h-screen xl:h-screen flex items-start xl:items-center pt-2 xl:pt-0'
     >
       <div className='container mx-auto px-0'>
         <div className='flex flex-col xl:flex-row items-center gap-24 w-full h-[680px]'>
@@ -50,7 +51,7 @@ const About = () => {
                 <MyApproach/>
                 <Info />
                 <Journey/>
-                <div>skills</div>
+                <Skills/>
               </div>
             </div>
           </ScrollArea>

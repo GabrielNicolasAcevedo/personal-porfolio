@@ -26,6 +26,12 @@
 --font-primary: var(--font-sometypeMono);
 }
 
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
 body {
   @apply font-primary bg-primary text-white leading-relaxed;
 }
