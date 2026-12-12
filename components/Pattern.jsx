@@ -17,4 +17,4 @@ const Pattern = () => {
   );
 };
 
-export default Pattern;
+export default Pattern; 

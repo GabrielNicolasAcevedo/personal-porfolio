@@ -3,6 +3,8 @@ import "./globals.css";
 import MainNav from "@/components/MainNav.jsx";
 import PageTransition from "@/components/PageTransition.jsx";
 import RectangleTransition from "@/components/RectangleTransition.jsx";
+import Gradient from "@/components/Gradient.jsx";
+import Header from "@/components/Header.jsx";
 
 const sometypeMono = Sometype_Mono({
   variable: "--font-sometypeMono",
@@ -19,6 +21,7 @@ export default function RootLayout({ children }) {
     <html lang="en"
     >
       <body className={`${sometypeMono.variable} antialiased overflow-x-hidden xl:overflow-hidden relative`}>
+        <Gradient />
         <RectangleTransition />
         <PageTransition>
           <div className="flex">
@@ -28,7 +31,7 @@ export default function RootLayout({ children }) {
             </div>
 
             <div className="w-full max-w-[1130px] px-[15px] mx-auto">
-              <header>Header</header>
+              <Header/>
               <div>{children}</div>
             </div>
           </div>

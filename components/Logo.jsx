@@ -1,8 +1,10 @@
-import React from 'react'
+import Link from 'next/link'
 
 const Logo = () => {
   return (
-    <div>Logo</div>
+    <Link href='/' className='text-[28px] font-normal' >
+      Gabriel<span className='text-4xl text-accent'>.</span>
+    </Link>
   )
 }
 
