@@ -2,10 +2,11 @@
 
 import { motion } from 'motion/react'
 import Image from 'next/image'
-import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
+import { ScrollArea } from '@/components/ui/scroll-area'
 import Stats from '@/components/Stats'
 import MyApproach from '@/components/MyApproach'
 import Info from '@/components/Info'
+import Journey from '@/components/Journey'
 
 
 const About = () => {
@@ -48,7 +49,7 @@ const About = () => {
                 <Stats/>
                 <MyApproach/>
                 <Info />
-                <div>journey</div>
+                <Journey/>
                 <div>skills</div>
               </div>
             </div>

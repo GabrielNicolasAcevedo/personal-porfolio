@@ -32,7 +32,9 @@ export default function RootLayout({ children }) {
 
             <div className="w-full max-w-[1130px] px-[15px] mx-auto">
               <Header/>
-              <div>{children}</div>
+              <main className="pt-20 xl:pt-0">
+                {children}
+                </main>
             </div>
           </div>
         </PageTransition>
