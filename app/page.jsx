@@ -56,7 +56,7 @@ const Home = () => {
               <span className='text-accent shrink-0'>
                 <HiOutlinePhone />
               </span>
-              <span className="whitespace-nowrap">+54 341 3317162</span>
+              <span className="whitespace-nowrap">+54 341 6603357</span>
             </div>
 
             {/** Email */}
