@@ -10,34 +10,41 @@ import "swiper/css/pagination"
 
 import { ImQuotesLeft } from "react-icons/im"
 
-const testimonials = [
-    {
-        message: "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iure illo quidem nam debitis, aperiam odit ad unde, fugit, aspernatur amet molestias iste atque rerum hic.",
-        name: "John Doe"
-    },
-    {
-        message: "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iure illo quidem nam debitis, aperiam odit ad unde, fugit, aspernatur amet molestias iste atque rerum hic.",
-        name: "John Doe"
-    },
-    {
-        message: "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iure illo quidem nam debitis, aperiam odit ad unde, fugit, aspernatur amet molestias iste atque rerum hic.",
-        name: "John Doe"
-    },
-]
+const strengths = [
+  {
+    message:
+      "I enjoy turning complex problems into simple, practical solutions. I focus on understanding the problem before jumping into code.",
+    name: "Problem Solver",
+  },
+  {
+    message:
+      "I'm committed to continuous learning. Every project is an opportunity to improve my technical skills and write better, more maintainable code.",
+    name: "Continuous Learner",
+  },
+  {
+    message:
+      "I believe good development goes beyond making things work. I care about clean interfaces, responsive layouts, accessibility, and user experience.",
+    name: "User-Focused Developer",
+  },
+  {
+    message:
+      "I take ownership of my work, embrace challenges, and see debugging as part of the learning process. I'm always looking for ways to improve.",
+    name: "Growth Mindset",
+  },
+];
 
-const Testimonials = () => {
+const MyApproach = () => {
     return (
         <Swiper
-            modules={[Autoplay]}
-            slidesPerView={1}
+            //modules={[Autoplay]}
             loop={false}
             autoplay={{
                 delay: 4000,
                 disableOnInteraction: false
             }}
-            className='w-full max-w-[310px] md:max-w-[520px] bg-secondary rounded-lg'>
+            className='w-full max-w-[400px] sm:max-w-[600px] bg-secondary rounded-lg'>
 
-            {testimonials.map((person, index) => {
+            {strengths.map((person, index) => {
                 return (
                     <SwiperSlide key={index}>
                         <div className='flex px-8 py-6 gap-8'>
@@ -54,4 +61,4 @@ const Testimonials = () => {
     )
 }
 
-export default Testimonials
+export default MyApproach

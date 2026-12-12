@@ -4,7 +4,8 @@ import { motion } from 'motion/react'
 import Image from 'next/image'
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
 import Stats from '@/components/Stats'
-import Testimonials from '@/components/Testimonials'
+import MyApproach from '@/components/MyApproach'
+import Info from '@/components/Info'
 
 
 const About = () => {
@@ -45,8 +46,8 @@ const About = () => {
 
               <div className='flex flex-col items-center gap-16'>
                 <Stats/>
-                <Testimonials/>
-                <div>info</div>
+                <MyApproach/>
+                <Info />
                 <div>journey</div>
                 <div>skills</div>
               </div>
