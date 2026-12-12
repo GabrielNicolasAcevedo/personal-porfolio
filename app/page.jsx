@@ -25,7 +25,7 @@ const Home = () => {
        min-h-screen flex items-center py-20 px-5 sm:px-8 xl:px-0">
 
       {/** Pattern */}
-      <Pattern />
+      <Pattern className="overflown-x-hidden" />
 
       <div className='flex flex-col xl:flex-row items-center justify-between w-full'>
 
