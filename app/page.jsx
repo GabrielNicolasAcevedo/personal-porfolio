@@ -22,7 +22,7 @@ const Home = () => {
         transition: { delay: 2.4, duration: 0.4, ease: "easeIn" }
       }}
       className="
-       min-h-screen flex items-center py-20 px-5 sm:px-8 xl:px-0">
+       min-h-screen flex items-center py-20 px-5 sm:px-8 xl:px-0 mt-5">
 
       {/** Pattern */}
       <Pattern className="overflown-x-hidden" />
@@ -41,6 +41,8 @@ const Home = () => {
           </h1>
           <p className='max-w-[500px] mb-[44px]'>Aspiring Full Stack Developer, passionate about learning, building, and turning ideas into reality. Always growing, always pushing forward, and never giving up.
           </p>
+
+          {/** Call to Action */}
           <button className='btn btn-lg btn-accent mb-16'>
             <div className='flex items-center gap-3'>
               <span>Let's talk.</span>

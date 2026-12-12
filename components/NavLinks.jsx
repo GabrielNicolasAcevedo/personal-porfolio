@@ -45,7 +45,7 @@ const NavLinks = ({ containerStyles }) => {
           <Link
             key={index}
             href={link.path}
-            className={`relative text-lg uppercase font-bold text-white ${isActive &&
+            className={`relative text-3xl uppercase font-medium text-white ${isActive &&
               `after:content-[''] after:block after:absolute after:left-0 after:top-1/2 ${lineWidth} after:bg-accent after:h-[4px] after:-translate-y-1/2 after:z-0`
               }`}>
             <span className='relative z-10'>{link.name}</span>
