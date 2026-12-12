@@ -1,9 +1,10 @@
 "use client"
 
 import { motion } from 'motion/react'
+import Image from 'next/image'
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
 import Stats from '@/components/Stats'
-import Image from 'next/image'
+import Testimonials from '@/components/Testimonials'
 
 
 const About = () => {
@@ -26,7 +27,7 @@ const About = () => {
 
           {/** Scroll Area */}
           <ScrollArea className='w-full h-[680px]'>
-            <div>
+            <div className='pr-5 pb-6'>
               <div className='flex items-center gap-3 mb-4'>
                 <div className='w-2 h-2 bg-accent rounded-full' />
                 <p>About me</p>
@@ -44,7 +45,7 @@ const About = () => {
 
               <div className='flex flex-col items-center gap-16'>
                 <Stats/>
-                <div>testimonials</div>
+                <Testimonials/>
                 <div>info</div>
                 <div>journey</div>
                 <div>skills</div>
