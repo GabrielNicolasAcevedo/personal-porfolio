@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
         <RectangleTransition />
 
         <PageTransition>
-          <div className="flex h-dvh w-full">
+          <div className="flex h-dvh w-full min-h-0">
             {/* Main Nav */}
             <div className="hidden xl:flex w-[285px] h-full bg-secondary shrink-0">
               <MainNav />
