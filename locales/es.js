@@ -167,6 +167,42 @@ const es = {
             },
         },
     },
+    contact: {
+        heading: {
+            first: "Ponete en",
+            highlight: "Contacto",
+        },
+        description: [
+            "Creo que la buena tecnología comienza por comprender a las personas y sus negocios.",
+            "Ayudo a emprendedores a transformar sus ideas en soluciones digitales modernas que generan un impacto positivo.",
+            "¿Tenés un proyecto en mente? Hagámoslo realidad.",
+        ],
+        location: "Rosario, Argentina",
+        form: {
+            firstname: "Nombre",
+            lastname: "Apellido",
+            email: "Correo electrónico",
+            emailPlaceholder: "nombre@gmail.com",
+            service: "Estoy interesado en",
+            choose: "Seleccioná una opción",
+            message: "Mensaje",
+            messagePlaceholder: "Escribí tu mensaje...",
+            send: "Enviar mensaje",
+            sending: "Enviando...",
+            success: "¡Tu mensaje fue enviado correctamente!",
+            error: "No se pudo enviar el mensaje. Intentá nuevamente.",
+        },
+        services: {
+            uiux: "Landing Page",
+            webdev: "Desarrollo web",
+            ecommerce: "Comercio electrónico",
+        },
+        copy: {
+            phone: "Copiar teléfono",
+            email: "Copiar correo",
+            copied: "¡Copiado correctamente!",
+        },
+    },
 };
 
 export default es;

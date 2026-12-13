@@ -17,6 +17,7 @@ import { useState } from "react"
 import { HiOutlineCheck, HiOutlineClipboardCopy, HiOutlinePhone, HiOutlineMail } from 'react-icons/hi'
 import { HiOutlineMapPin, HiOutlineArrowLongRight } from 'react-icons/hi2'
 
+import { useLanguage } from "@/components/language/LanguageProvider";
 
 const services = [
   { label: "Landing Page", value: "uiux" },
@@ -25,8 +26,16 @@ const services = [
 ]
 
 
-const ContactItem = ({ icon: Icon, value, type, copied, onCopy }) => {
-  const isCopied = copied === type
+const ContactItem = ({
+  icon: Icon,
+  value,
+  type,
+  copied,
+  onCopy,
+  copyLabel,
+  copiedLabel,
+}) => {
+  const isCopied = copied === type;
 
   return (
     <div className="flex min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:gap-4 sm:p-4">
@@ -36,8 +45,8 @@ const ContactItem = ({ icon: Icon, value, type, copied, onCopy }) => {
         type="button"
         onClick={() => onCopy(value, type)}
         className="min-w-0 flex-1 cursor-pointer break-all text-left text-sm transition-colors hover:text-accent sm:text-base"
-        title={`Copy ${type}`}
-        aria-label={`Copy ${type}: ${value}`}
+        title={copyLabel}
+        aria-label={`${copyLabel}: ${value}`}
       >
         {value}
       </button>
@@ -45,8 +54,8 @@ const ContactItem = ({ icon: Icon, value, type, copied, onCopy }) => {
       <button
         type="button"
         onClick={() => onCopy(value, type)}
-        aria-label={`Copy ${type}`}
-        title={isCopied ? "Copied successfully!" : `Copy ${type}`}
+        aria-label={copyLabel}
+        title={isCopied ? copiedLabel : copyLabel}
         className={`flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/10 transition-colors ${isCopied ? "text-accent" : "hover:border-accent hover:text-accent"
           }`}
       >
@@ -56,10 +65,18 @@ const ContactItem = ({ icon: Icon, value, type, copied, onCopy }) => {
         }
       </button>
     </div>
-  )
-}
+  );
+};
 
 const Contact = () => {
+
+  const { t } = useLanguage();
+
+  const services = [
+    { label: t.contact.services.uiux, value: "uiux" },
+    { label: t.contact.services.webdev, value: "webdev" },
+    { label: t.contact.services.ecommerce, value: "ecommerce" },
+  ];
 
   const [copied, setCopied] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -105,19 +122,19 @@ const Contact = () => {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "Something went wrong.");
+        throw new Error(t.contact.form.error);
       }
 
       setSubmitStatus({
         type: "success",
-        message: result.message,
+        message: t.contact.form.success,
       });
 
       form.reset();
     } catch (error) {
       setSubmitStatus({
         type: "error",
-        message: error.message || "Unable to send your message. Please try again.",
+        message: t.contact.form.error,
       });
     } finally {
       setIsSubmitting(false);
@@ -145,17 +162,17 @@ const Contact = () => {
             {/** text */}
             <div className="mx-auto flex max-w-[480px] flex-col gap-4 sm:mx-0">
               <h2 className='h2'>
-                Get in <span className='text-accent'>Touch</span>
+                {t.contact.heading.first}{" "}
+                <span className='text-accent'>
+                  {t.contact.heading.highlight}
+                </span>
               </h2>
-              <p className='max-w-[460px]'>
-                I believe great technology starts with understanding people and their businesses.
-              </p>
-              <p className='max-w-[460px]'>
-                I help entrepreneurs turn ideas into modern digital solutions that make a difference.
-              </p>
-              <p className='max-w-[460px]'>
-                Have a project in mind? Let's make it happen.
-              </p>
+
+              {t.contact.description.map((paragraph, index) => (
+                <p key={index} className="max-w-[460px]">
+                  {paragraph}
+                </p>
+              ))}
             </div>
 
             {/** Info */}
@@ -167,6 +184,8 @@ const Contact = () => {
                 type="phone"
                 copied={copied}
                 onCopy={handleCopy}
+                copyLabel={t.contact.copy.phone}
+                copiedLabel={t.contact.copy.copied}
               />
 
               <ContactItem
@@ -175,12 +194,16 @@ const Contact = () => {
                 type="email"
                 copied={copied}
                 onCopy={handleCopy}
+                copyLabel={t.contact.copy.email}
+                copiedLabel={t.contact.copy.copied}
               />
 
               {/** Location */}
               <div className="flex min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm sm:gap-4 sm:p-4 sm:text-base">
                 <HiOutlineMapPin className="shrink-0 text-xl text-accent sm:text-2xl" />
-                <span className="min-w-0 break-words">Rosario, Argentina</span>
+                <span className="min-w-0 break-words">
+                  {t.contact.location}
+                </span>
               </div>
             </div>
           </div>
@@ -197,23 +220,24 @@ const Contact = () => {
               <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className='w-full'>
                   <Label htmlFor="firstname">
-                    Firstname<span className='text-accent'>*</span>
+                    {t.contact.form.firstname}<span className='text-accent'>*</span>
                   </Label>
                   <Input
                     id="firstname"
                     name="firstname"
-                    placeholder="First name"
+                    placeholder={t.contact.form.firstname}
                     required
                   />
                 </div>
                 <div className='w-full'>
                   <Label htmlFor="lastname">
-                    Lastname<span className='text-accent'>*</span>
+                    {t.contact.form.lastname}
+                    <span className='text-accent'>*</span>
                   </Label>
                   <Input
                     id="lastname"
                     name="lastname"
-                    placeholder="Last name"
+                    placeholder={t.contact.form.lastname}
                     required
                   />
                 </div>
@@ -221,24 +245,27 @@ const Contact = () => {
               {/** Email */}
               <div className='w-full'>
                 <Label htmlFor="email">
-                  Email<span className='text-accent'>*</span>
+                  {t.contact.form.email}
+                  <span className='text-accent'>*</span>
                 </Label>
                 <Input
                   id="email"
                   name="email"
                   type="email"
-                  placeholder="youremail@gmail.com"
+                  placeholder={t.contact.form.emailPlaceholder}
                   required
                 />
               </div>
               {/** Select */}
               <div className='w-full'>
-                <Label htmlFor="service">I'm interested in<span className='text-accent'>*</span></Label>
+                <Label htmlFor="service">
+                  {t.contact.form.service}
+                  <span className='text-accent'>*</span></Label>
                 <Select name="service" required items={services}>
                   <SelectTrigger
                     id="service"
                     className="w-full !h-12 bg-white/5 border-white/10 px-4">
-                    <SelectValue placeholder="Choose here" />
+                    <SelectValue placeholder={t.contact.form.choose} />
                   </SelectTrigger>
 
                   <SelectContent className="bg-black border-white/20">
@@ -254,12 +281,13 @@ const Contact = () => {
               {/** Textarea */}
               <div className='w-full'>
                 <Label htmlFor="message">
-                  Messages<span className='text-accent'>*</span>
+                  {t.contact.form.message}
+                  <span className='text-accent'>*</span>
                 </Label>
                 <Textarea
                   id="message"
                   name="message"
-                  placeholder="Write your message..."
+                  placeholder={t.contact.form.messagePlaceholder}
                   required
                   className="min-h-[160px] resize-none border-white/10 bg-white/5 p-4 selection:bg-accent placeholder:text-white/50 focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent"
                 />
@@ -279,17 +307,9 @@ const Contact = () => {
                 </div>
               </button>
               {submitStatus.message && (
-                <p
-                  role={submitStatus.type === "error" ? "alert" : "status"}
-                  aria-live="polite"
-                  className={
-                    submitStatus.type === "success"
-                      ? "text-sm text-green-400"
-                      : "text-sm text-red-400"
-                  }
-                >
-                  {submitStatus.message}
-                </p>
+                <span className="font-medium">
+                  {isSubmitting ? t.contact.form.sending : t.contact.form.send}
+                </span>
               )}
 
 
