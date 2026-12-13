@@ -136,7 +136,7 @@ const Work = () => {
           </TabsList>
 
           {/** Tabs Content */}
-          <div>
+          <div className='h-[400px] overflow-y-scroll xl:overflow-y-visible scrollbar scrollbar-thumb-accent scrollbar-track-accent/5 '>
             {categories.map((category) => {
               return (
                 <TabsContent key={category} value={category} className="w-full min-w-0">
@@ -170,7 +170,7 @@ const Work = () => {
                               </div>
 
                               {/** btns */}
-                              <div className='grid grid-cols-2 gap-4'>
+                              <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                                 <Link href={project.link} className='btn btn-sm btn-accent flex gap-2'>
                                     <MdArrowOutward className='text-lg' />
                                     <span>Live Projects</span>
