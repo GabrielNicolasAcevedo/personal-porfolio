@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
 
             <div className="flex flex-col flex-1 min-w-0 min-h-0 w-full max-w-[1130px] px-[15px] mx-auto">
               <Header/>
-              <main className="flex-1 min-h-0 pt-10 xl:pt-0">
+              <main className="flex-1 min-h-0 min-w-0 flex flex-col pt-10 xl:pt-0">
                 {children}
                 </main>
             </div>

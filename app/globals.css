@@ -86,3 +86,9 @@ body {
 .swiper {
   margin: 0 !important;
 }
+
+/* swiper bullets */
+.swiper-horizontal > .swiper-pagination .swiper-pagination-bullet,
+.swiper-pagination-horizontal .swiiper-pagination-bullets .swiiper-pagination-bullet  {
+  @apply bg-accent;
+}

@@ -22,15 +22,15 @@ const Home = () => {
         transition: { delay: 2.4, duration: 0.4, ease: "easeIn" }
       }}
       className="
-       min-h-screen flex items-center py-20 px-5 sm:px-8 xl:px-0 mt-5">
+       min-h-0 flex-1 min-w-0 items-center py-20 px-5 sm:px-8 xl:px-0 mt-5">
 
       {/** Pattern */}
       <Pattern className="overflown-x-hidden" />
 
-      <div className='flex flex-col xl:flex-row items-center justify-between w-full'>
+      <div className='flex h-full min-h-0 xl:flex-row items-center justify-between min-h-0 w-full'>
 
         {/** Text */}
-        <div className='w-full xl:w-[550px] flex flex-col mb-15 items-center xl:items-start text-center xl:text-left'>
+        <div className='w-full xl:w-[550px] flex flex-col mb-15 items-center xl:items-start text-center xl:text-left '>
           <h1 className='h1 flex-1 mb-6'>Hi! I'm Gabriel, <br />
             <TypeAnimation
               sequence={["Web Developer", 2000, "Web Designer", 2000]} wrapper='span'

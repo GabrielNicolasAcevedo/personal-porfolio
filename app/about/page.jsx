@@ -25,13 +25,13 @@ const About = () => {
       className="h-full min-h-0 flex items-center"
     >
       <div className='container mx-auto px-0 m-0'>
-        <div className="flex flex-col xl:flex-row items-center gap-10 w-full h-full min-h-0">
+        <div className="flex flex-col xl:flex-row items-center gap-10 w-full h-full min-h-0 mx-auto">
 
           {/* Image Wrapper */}
-         <div className="hidden xl:flex flex-col relative w-[320px] h-[496px] shrink-0">
+         <div className="hidden xl:flex flex-col relative w-[320px] h-[496px] shrink-0 " >
 
             {/** Image & Social Icons */}
-            <div className=' xl:flex flex-col items-center left-10 justify-center w-full h-full pt-14 max-w-[430px] relative'>
+            <div className=' xl:flex flex-col items-center left-5 justify-center w-full h-full pt-14 max-w-[430px] relative'>
               <Image
                 src={avatarImg}
                 width={320}
@@ -48,14 +48,14 @@ const About = () => {
               </div>
             </div>
             {/** Socials */}
-            <div className='relative z-40 mt-4 flex left-20'>
+            <div className='relative z-40 mt-4 flex left-15'>
             
               <Socials containerStyles="flex items-center justify-c gap-4 z-40 w-max transform translate-x-[30px]" iconStyles="w-[48px] h-[48px] text-[22px] text-accent hover:text-accent-hover transition-all flex items-center justify-center rounded-full cursor-pointer " />
             </div>
           </div>
 
           {/** Scroll Area */}
-          <ScrollArea className="w-full xl:flex-1 min-w-0 h-[800px]">
+          <ScrollArea className="w-full xl:flex-1 min-w-0 h-[800px] mx-auto">
             <div className='px-5 pb-6'>
              <div className='max-w-[540px] mx-auto'>
 

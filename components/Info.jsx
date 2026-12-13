@@ -42,7 +42,7 @@ const Info = () => {
             <Icon className="text-2xl mt-1 text-accent shrink-0" />
 
             <div className="min-w-0">
-              <p className="text-lg">{item.label}</p>
+              <p className="text-lg font-semibold">{item.label}</p>
               <p className="break-words">{item.value}</p>
             </div>
           </div>
