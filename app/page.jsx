@@ -51,12 +51,12 @@ const Home = () => {
           </p>
 
           {/** Call to Action */}
-          <button className='btn btn-lg btn-accent mb-[clamp(1.5rem,4vh,3rem)] !h-[clamp(3.5rem,7vh,4.5rem)] w-[clamp(12.5rem,35vw,16rem)]'>
+          <a href="/contact" className='btn btn-lg btn-accent mb-[clamp(1.5rem,4vh,3rem)] !h-[clamp(3.5rem,7vh,4.5rem)] w-[clamp(12.5rem,35vw,16rem)]'>
             <div className='flex items-center gap-3'>
               <span className="text-[clamp(1rem,2vh,1.25rem)]">{t.home.cta}</span>
               <MdArrowOutward className='text-xl' />
             </div>
-          </button>
+          </a>
 
           {/** Contact Info */}
           <div className='mb-[clamp(1rem,3vh,2rem)] flex flex-col items-center justify-center gap-[clamp(0.75rem,2vh,1.5rem)] xl:mb-0 2xl:flex-row 2xl:items-center 2xl:gap-8'>
