@@ -10,12 +10,15 @@ const MainNav = () => {
         <Logo />
         <NavLinks containerStyles="flex flex-col gap-6" />
         {/** Call to Action */}
-        <button className='btn btn-lg btn-tertiary mb-16'>
+        <a
+          href="@/public/Gabriel_Acevedo_CV.pdf"
+          download="@/public/Gabriel_Acevedo_CV.pdf"
+          className='btn btn-lg btn-tertiary mb-16'>
           <div className='flex items-center gap-3'>
             <span>Download CV</span>
             <MdFileDownload className='text-xl' />
           </div>
-        </button>
+        </a>
       </div>
     </nav>
   )
