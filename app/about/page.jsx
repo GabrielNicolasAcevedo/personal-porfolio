@@ -12,9 +12,14 @@ import avatarImg from '@/public/assets/avatar.png';
 import Blob from "@/components/Blob.jsx";
 import Socials from "@/components/Socials.jsx";
 
+import { useLanguage } from "@/components/language/LanguageProvider";
+
 
 
 const About = () => {
+
+  const { t } = useLanguage();
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -59,17 +64,13 @@ const About = () => {
 
               <div className='flex items-center gap-3 mb-4'>
                 <div className='w-2 h-2 bg-accent rounded-full' />
-                <p>About me</p>
+                <p>{t.about.eyebrow}</p>
               </div>
               <h2 className='h2 mb-6'>
                 <span className='text-accent'>Gabriel</span> Acevedo
               </h2>
               <p className='max-w-[540px] mb-12'>
-                I'm a passionate developer who believes in continuous learning and growth.
-                I enjoy turning ideas into functional, meaningful digital experiences,
-                solving problems, and challenging myself with every project.
-                I'm constantly improving my skills, building real-world applications,
-                and working towards becoming a better developer every day.
+                {t.about.description}
               </p>
 
               <div className='flex flex-col items-center gap-16'>

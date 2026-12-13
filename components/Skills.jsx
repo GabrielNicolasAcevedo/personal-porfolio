@@ -1,3 +1,7 @@
+"use client";
+
+import { useLanguage } from "@/components/language/LanguageProvider";
+
 import {
     RiReactjsFill,
     RiNextjsFill,
@@ -42,9 +46,12 @@ const skills = [
 ];
 
 const Skills = () => {
+
+    const { t } = useLanguage();
+
     return (
         <div>
-            <h2 className='h2 mb-8'>My <span className='text-accent'>Skills</span></h2>
+            <h2 className='h2 mb-8'>{t.about.skills.title1} <span className='text-accent'>{t.about.skills.title2}</span></h2>
             <div className='flex flex-wrap gap-6 max-w-sm xl:max-w-none'>
                 {skills.map((skill, index) => {
                     return (
