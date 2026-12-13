@@ -21,16 +21,16 @@ const Home = () => {
         opacity: 1,
         transition: { delay: 2.4, duration: 0.4, ease: "easeIn" }
       }}
-      className="min-h-0 flex flex-1 items-center min-w-0 px-5 py-12 sm:px-8 sm:py-16 xl:px-0 xl:py-0 mt-5">
+      className="min-h-0 flex-1 min-w-0 overflow-y-auto px-5 py-[clamp(1rem,4vh,3rem)] sm:px-8 sm:py-[clamp(1.5rem,5vh,4rem)] xl:flex xl:items-center xl:overflow-visible xl:px-0 xl:py-0">
 
       {/** Pattern */}
       <Pattern className="overflown-x-hidden" />
 
-      <div className='grid w-full grid-cols-1 items-center gap-12 xl:grid-cols-2 xl:gap-8'>
+      <div className='grid min-h-full w-full grid-cols-1 items-stretch gap-6 xl:grid-cols-2 xl:items-center xl:gap-8'>
 
         {/** Text */}
-        <div className='mx-auto flex w-full min-w-0 flex-col items-center text-center xl:mx-0 xl:max-w-[550px] xl:items-start xl:text-left'>
-          <h1 className='h1 flex-1 mb-6'>Hi! I'm Gabriel, <br />
+        <div className='mx-auto flex min-h-full w-full min-w-0 max-w-[700px] flex-col items-center justify-evenly text-center xl:mx-0 xl:min-h-0 xl:max-w-[550px] xl:items-start xl:justify-center xl:text-left'>
+          <h1 className='h1 mb-[clamp(1rem,3vh,2rem)] !text-[clamp(2rem,5vh,4.5rem)] !leading-[1.1] sm:mb-[clamp(1.25rem,3vh,2.5rem)] xl:!text-[clamp(3.5rem,4.5vh,4rem)] xl:!leading-[1] xl:mb-[clamp(1.5rem,3vh,2.5rem)]'>Hi! I'm Gabriel, <br />
             <TypeAnimation
               sequence={["Web Developer", 2000, "Web Designer", 2000]} wrapper='span'
               speed={40}
@@ -38,22 +38,22 @@ const Home = () => {
               repeat={Infinity}
               cursor={false} />
           </h1>
-          <p className='max-w-[500px] mb-[44px]'>Aspiring Full Stack Developer, passionate about learning, building, and turning ideas into reality. Always growing, always pushing forward, and never giving up.
+          <p className='max-w-[500px] mb-[clamp(1.5rem,4vh,3rem)] text-[clamp(1rem,2vh,1.25rem)]'>Aspiring Full Stack Developer, passionate about learning, building, and turning ideas into reality. Always growing, always pushing forward, and never giving up.
           </p>
 
           {/** Call to Action */}
-          <button className='btn btn-lg btn-accent mb-16'>
+          <button className='btn btn-lg btn-accent mb-[clamp(1.5rem,4vh,3rem)] !h-[clamp(3.5rem,7vh,4.5rem)] w-[clamp(12.5rem,35vw,16rem)]'>
             <div className='flex items-center gap-3'>
-              <span>Let's talk.</span>
+              <span className="text-[clamp(1rem,2vh,1.25rem)]">Let's talk.</span>
               <MdArrowOutward className='text-xl' />
             </div>
           </button>
 
           {/** Contact Info */}
-          <div className='mb-12 flex flex-col items-center justify-center gap-4 xl:mb-0 2xl:flex-row 2xl:items-center 2xl:gap-8'>
+          <div className='mb-[clamp(1rem,3vh,2rem)] flex flex-col items-center justify-center gap-[clamp(0.75rem,2vh,1.5rem)] xl:mb-0 2xl:flex-row 2xl:items-center 2xl:gap-8'>
 
             {/** Phone */}
-            <div className='flex items-center gap-3 text-base'>
+            <div className='flex items-center gap-3 text-[clamp(1rem,2vh,1.25rem)]'>
               <span className='text-accent shrink-0'>
                 <HiOutlinePhone />
               </span>
@@ -61,22 +61,22 @@ const Home = () => {
             </div>
 
             {/** Email */}
-            <div className='flex items-center gap-3 text-base'>
+            <div className='flex items-center gap-3 text-[clamp(1rem,2vh,1.25rem)]'>
               <span className='text-accent shrink-0'>
                 <HiOutlineMail />
               </span>
-              <span className="whitespace-nowrap">gabriel.acevedo.dev@gmail.com</span>
+              <span className="break-all sm:whitespace-nowrap">gabriel.acevedo.dev@gmail.com</span>
             </div>
           </div>
 
           {/** Socials */}
           <Socials
-            containerStyles="mt-8 flex 2xl:flex-col gap-6 2xl:flex 2xl:absolute 2xl:top-1/2 2xl:right-2 2xl:transform 2xl:-translate-x-1/2 justify-center"
-            iconStyles="bg-accent text-white hover:bg-accent-hover transition w-[48px] h-[48px] text-[22px] flex items-center justify-center rounded-full cursor-pointer shrink-0" />
+            containerStyles="mt-[clamp(1rem,3vh,2rem)] flex gap-[clamp(1rem,3vh,2rem)] 2xl:flex-col 2xl:absolute 2xl:top-1/2 2xl:right-2 2xl:transform 2xl:-translate-x-1/2 justify-center xl:mt-[clamp(1.5rem,3vh,2rem)]"
+            iconStyles="bg-accent text-white hover:bg-accent-hover transition w-[clamp(2.5rem,5.5vh,3.5rem)] h-[clamp(2.5rem,5.5vh,3.5rem)] text-[clamp(1.25rem,2.5vh,1.75rem)] flex items-center justify-center rounded-full cursor-pointer shrink-0" />
         </div>
 
         {/** Blob & Image */}
-        <div className="relative z-20 mx-auto aspect-square w-full max-w-[300px] sm:max-w-[360px] xl:max-w-[560px]">
+        <div className="relative z-20 mx-auto hidden aspect-square w-full max-w-[560px] xl:block">
           {/** Blob */}
           <Blob containerStyles="w-full h-full" />
           {/** Avatar img */}
