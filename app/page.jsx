@@ -11,9 +11,13 @@ import Pattern from "@/components/Pattern.jsx";
 import Socials from "@/components/Socials.jsx";
 import Image from 'next/image';
 import avatarImg from '@/public/assets/avatar.png';
+import { useLanguage } from "@/components/language/LanguageProvider";
 
 
 const Home = () => {
+
+  const { t } = useLanguage();
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -30,21 +34,26 @@ const Home = () => {
 
         {/** Text */}
         <div className='mx-auto flex min-h-0 w-full min-w-0 max-w-[700px] flex-col items-center justify-evenly text-center xl:mx-0 xl:max-w-[550px] xl:items-start xl:justify-center xl:text-left'>
-          <h1 className='h1 mb-[clamp(1rem,3vh,2rem)] !text-[clamp(2rem,5vh,4.5rem)] !leading-[1.1] sm:mb-[clamp(1.25rem,3vh,2.5rem)] xl:!text-[clamp(3.5rem,4.5vh,4rem)] xl:!leading-[1] xl:mb-[clamp(1.5rem,3vh,2.5rem)]'>Hi! I'm Gabriel, <br />
+          <h1 className='h1 mb-[clamp(1rem,3vh,2rem)] !text-[clamp(2rem,5vh,4.5rem)] !leading-[1.1] sm:mb-[clamp(1.25rem,3vh,2.5rem)] xl:!text-[clamp(3.5rem,4.5vh,4rem)] xl:!leading-[1] xl:mb-[clamp(1.5rem,3vh,2.5rem)]'>{t.home.greeting} <br />
             <TypeAnimation
-              sequence={["Web Developer", 2000, "Web Designer", 2000]} wrapper='span'
+              sequence={[
+                t.home.roles[0], 2000,
+                t.home.roles[1], 2000,
+              ]}
+              wrapper="span"
               speed={40}
-              className='text-accent'
+              className="text-accent"
               repeat={Infinity}
-              cursor={false} />
+              cursor={false}
+            />
           </h1>
-          <p className='max-w-[500px] mb-[clamp(1.5rem,4vh,3rem)] text-[clamp(1rem,2vh,1.25rem)]'>Aspiring Full Stack Developer, passionate about learning, building, and turning ideas into reality. Always growing, always pushing forward, and never giving up.
+          <p className='max-w-[500px] mb-[clamp(1.5rem,4vh,3rem)] text-[clamp(1rem,2vh,1.25rem)]'>{t.home.description}
           </p>
 
           {/** Call to Action */}
           <button className='btn btn-lg btn-accent mb-[clamp(1.5rem,4vh,3rem)] !h-[clamp(3.5rem,7vh,4.5rem)] w-[clamp(12.5rem,35vw,16rem)]'>
             <div className='flex items-center gap-3'>
-              <span className="text-[clamp(1rem,2vh,1.25rem)]">Let's talk.</span>
+              <span className="text-[clamp(1rem,2vh,1.25rem)]">{t.home.cta}</span>
               <MdArrowOutward className='text-xl' />
             </div>
           </button>
@@ -82,7 +91,7 @@ const Home = () => {
               alt="Gabriel Acevedo"
               width={440}
               height={600}
-              quality={[100,75]}
+              quality={[100, 75]}
               className='absolute -top-[10%] left-1/2 -translate-x-1/2 w-[82%] max-w-[440px] h-auto z-20'
             />
             {/** Overlay Gradient */}
