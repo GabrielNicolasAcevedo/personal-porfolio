@@ -203,6 +203,9 @@ const es = {
             copied: "¡Copiado correctamente!",
         },
     },
+    navigation: {
+        downloadCV: "Descargar CV",
+    },
 };
 
 export default es;
