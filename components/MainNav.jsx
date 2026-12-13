@@ -1,6 +1,7 @@
 import NavLinks from "./NavLinks"
 import Logo from "./Logo"
 import { MdFileDownload } from 'react-icons/md'
+import LanguageSwitcher from "@/components/language/LanguageSwitcher";
 
 
 const MainNav = () => {
@@ -8,6 +9,8 @@ const MainNav = () => {
     <nav className="w-full h-full pt-16" >
       <div className="flex flex-col h-full items-center justify-between">
         <Logo />
+        <LanguageSwitcher />
+
         <NavLinks containerStyles="flex flex-col gap-6" />
         {/** Call to Action */}
         <a

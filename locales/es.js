@@ -1,4 +1,16 @@
 const es = {
+  nav: {
+    home: "Inicio",
+    about: "Sobre mí",
+    services: "Servicios",
+    work: "Proyectos",
+    contact: "Contacto",
+  },
+
+  common: {
+    downloadCV: "Descargar CV",
+  },
+
   home: {
     greeting: "¡Hola! Soy Gabriel,",
     roles: ["Desarrollador Web", "Diseñador Web"],
