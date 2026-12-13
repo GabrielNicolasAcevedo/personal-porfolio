@@ -118,6 +118,55 @@ const en = {
             "Search Engine Optimization",
         ],
     },
+    work: {
+        heading: {
+            first: "My",
+            highlight: "Work",
+        },
+        categories: {
+            frontend: "Frontend",
+            fullstack: "Full Stack",
+            uiux: "UI/UX Design",
+            branding: "Branding",
+        },
+        technologies: "Technologies Used",
+        liveProject: "Live Project",
+        sourceCode: "Source Code",
+        projects: {
+            1: {
+                title: "LaunchWave Landing Page",
+                description: "Responsive landing page built to showcase a digital product.",
+            },
+            2: {
+                title: "Nextfolio Portfolio Site",
+                description: "Modern developer portfolio with animated page transitions.",
+            },
+            3: {
+                title: "AuthBoard Dashboard",
+                description: "Full-stack dashboard with user authentication and data management.",
+            },
+            4: {
+                title: "ChatSync Platform",
+                description: "Real-time messaging platform with user authentication.",
+            },
+            5: {
+                title: "FlowMobile App Design",
+                description: "Mobile-first application interface focused on usability.",
+            },
+            6: {
+                title: "FinTrack Dashboard",
+                description: "Clean financial dashboard designed for tracking expenses and budgets.",
+            },
+            7: {
+                title: "Nova Studio Identity",
+                description: "Visual identity and branding concept for a creative digital agency.",
+            },
+            8: {
+                title: "Urban Coffee Branding",
+                description: "Brand identity concept for a modern specialty coffee shop.",
+            },
+        },
+    },
 };
 
 export default en;

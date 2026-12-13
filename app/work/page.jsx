@@ -14,6 +14,8 @@ import Image from 'next/image'
 import { MdArrowOutward } from 'react-icons/md'
 import { FaGithub } from 'react-icons/fa'
 
+import { useLanguage } from "@/components/language/LanguageProvider";
+
 
 const projects = [
   {
@@ -102,6 +104,9 @@ const categories = ["frontend", "fullstack", "uiux", "branding"];
 
 
 const Work = () => {
+
+  const { t } = useLanguage();
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -113,8 +118,11 @@ const Work = () => {
     >
       <div className='container mx-auto grid h-full min-h-0 w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] md:pt-[clamp(0rem,3vh,1.5rem)] xl:h-[min(74vh,44rem)] xl:self-center xl:pt-[clamp(0rem,4vh,2rem)]'>
         {/** Heading */}
-        <h2 className='h2 mb-[clamp(0.25rem,1.5vh,0.75rem)] max-w-[600px] text-center !text-[clamp(1.5rem,4vh,2.375rem)] !leading-tight md:text-left xl:mb-4'>
-          My <span className='text-accent'>Work</span>
+        <h2 className="h2 mb-[clamp(0.25rem,1.5vh,0.75rem)] max-w-[600px] text-center !text-[clamp(1.5rem,4vh,2.375rem)] !leading-tight md:text-left xl:mb-4">
+          {t.work.heading.first}{" "}
+          <span className="text-accent">
+            {t.work.heading.highlight}
+          </span>
         </h2>
 
         {/** Tabs */}
@@ -129,7 +137,7 @@ const Work = () => {
                   key={category}
                   value={category}
                   className="h-[clamp(2rem,6vh,3rem)] min-w-0 cursor-pointer whitespace-nowrap rounded-full border border-white/10 px-2 text-[clamp(0.7rem,1.8vh,1rem)] capitalize leading-tight data-active:border-accent data-active:bg-accent data-active:text-white sm:px-4 md:px-6" >
-                  {category === "uiux" ? "UI UX Design" : category}
+                  {t.work.categories[category]}
                 </TabsTrigger>
               )
             })}
@@ -144,7 +152,7 @@ const Work = () => {
                     modules={[Pagination]}
                     pagination={{
                       clickable: true,
-                      dynamicBullets:true
+                      dynamicBullets: true
                     }}
                     slidesPerView={1}
                     spaceBetween={30}
@@ -154,13 +162,23 @@ const Work = () => {
                       return (
                         <SwiperSlide key={project.id} className='h-full min-h-0'>
                           <div className='grid h-full min-h-0 min-w-0 grid-cols-1 items-center gap-[clamp(0.375rem,1.25vh,1rem)] pb-[clamp(2rem,8vh,3rem)] sm:gap-[clamp(0.5rem,1.5vh,1.25rem)] md:grid-cols-2 md:gap-8 xl:gap-12'>
+
                             {/** Project Info */}
                             <div className='order-2 mx-auto flex min-h-0 w-full max-w-[380px] flex-col items-center gap-[clamp(0.375rem,1.25vh,1rem)] text-center md:mx-0 md:items-start md:text-left xl:order-none xl:gap-8 xl:pt-6'>
+
                               {/** Title */}
-                              <h3 className='h3 w-full text-center !text-[clamp(1rem,3vh,2rem)] !leading-tight md:text-left'>{project.title}</h3>
+                              <h3 className='h3 w-full text-center !text-[clamp(1rem,3vh,2rem)] !leading-tight md:text-left'>
+                                {t.work.projects[project.id].title}
+                              </h3>
+
+                              {/** Description */}
+                              <p className="w-full text-sm leading-relaxed text-white/70">
+                                {t.work.projects[project.id].description}
+                              </p>
+
                               {/** Tech */}
                               <div className='w-full max-w-[300px] min-h-0 xl:mb-4'>
-                                <p className='mb-1 text-[clamp(0.75rem,1.8vh,1rem)]'>Technologies Used</p>
+                                <p className='mb-1 text-[clamp(0.75rem,1.8vh,1rem)]'>{t.work.technologies}</p>
                                 <ul className='flex flex-wrap justify-center gap-[clamp(0.25rem,1vh,0.5rem)] md:justify-start'>
                                   {project.tech.map((item, index) => {
                                     return (
@@ -176,21 +194,24 @@ const Work = () => {
 
                               {/** btns */}
                               <div className='grid w-full grid-cols-1 gap-[clamp(0.25rem,1vh,0.5rem)] sm:grid-cols-2'>
+
                                 <Link href={project.link} className='btn btn-sm btn-accent flex !h-[clamp(2rem,7vh,3.5rem)] w-full min-w-0 gap-2 px-3 text-[clamp(0.75rem,1.8vh,0.9375rem)]'>
-                                    <MdArrowOutward className='text-lg' />
-                                    <span>Live Projects</span>
+                                  <MdArrowOutward className='text-lg' />
+                                  <span>{t.work.liveProject}</span>
                                 </Link>
+
                                 <Link href={project.github} className='btn btn-sm btn-white flex !h-[clamp(2rem,7vh,3.5rem)] w-full min-w-0 gap-2 px-3 text-[clamp(0.75rem,1.8vh,0.9375rem)]'>
-                                    <FaGithub className='text-lg' />
-                                    <span>Live Projects</span>
+                                  <FaGithub className='text-lg' />
+                                  <span>{t.work.sourceCode}</span>
                                 </Link>
+
                               </div>
                             </div>
                             {/** Project Img */}
                             <div className='relative order-1 h-[clamp(3rem,18vh,12rem)] min-h-0 w-full overflow-hidden rounded-lg bg-pink-50/10 sm:h-[clamp(5rem,22vh,14rem)] md:h-[min(45vh,26rem)] xl:order-none xl:h-[min(40vh,30rem)] [@media(max-height:28rem)_and_(max-width:40rem)]:hidden'>
                               <Image
                                 src={project.image}
-                                alt={project.title}
+                                alt={t.work.projects[project.id].title}
                                 fill
                                 className='object-cover'
                               />

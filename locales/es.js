@@ -3,7 +3,7 @@ const es = {
         home: "Inicio",
         about: "Sobre mí",
         services: "Servicios",
-        work: "Proyectos",
+        work: "Trabajo",
         contact: "Contacto",
     },
 
@@ -117,6 +117,55 @@ const es = {
             "Desarrollo Backend",
             "Optimización para motores de búsqueda",
         ],
+    },
+    work: {
+        heading: {
+            first: "Mi",
+            highlight: "Trabajo",
+        },
+        categories: {
+            frontend: "Frontend",
+            fullstack: "Full Stack",
+            uiux: "Diseño UI/UX",
+            branding: "Identidad visual",
+        },
+        technologies: "Tecnologías utilizadas",
+        liveProject: "Ver proyecto",
+        sourceCode: "Código fuente",
+        projects: {
+            1: {
+                title: "Landing Page LaunchWave",
+                description: "Página de aterrizaje adaptable para presentar un producto digital.",
+            },
+            2: {
+                title: "Portfolio Nextfolio",
+                description: "Portfolio moderno para desarrolladores con transiciones animadas.",
+            },
+            3: {
+                title: "Panel AuthBoard",
+                description: "Panel Full Stack con autenticación de usuarios y gestión de datos.",
+            },
+            4: {
+                title: "Plataforma ChatSync",
+                description: "Plataforma de mensajería en tiempo real con autenticación de usuarios.",
+            },
+            5: {
+                title: "Diseño de app FlowMobile",
+                description: "Interfaz de aplicación móvil enfocada en la usabilidad.",
+            },
+            6: {
+                title: "Panel FinTrack",
+                description: "Panel financiero para realizar un seguimiento de gastos y presupuestos.",
+            },
+            7: {
+                title: "Identidad Nova Studio",
+                description: "Concepto de identidad visual para una agencia creativa digital.",
+            },
+            8: {
+                title: "Branding Urban Coffee",
+                description: "Concepto de identidad de marca para una cafetería de especialidad.",
+            },
+        },
     },
 };
 
