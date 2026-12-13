@@ -104,6 +104,20 @@ const en = {
             title2: "Skills",
         },
     },
+    services: {
+        heading: {
+            first: "Custom",
+            highlight: "Web Solutions",
+            last: "to Boost Your Business",
+        },
+        button: "All Services",
+        items: [
+            "Website Interface Design",
+            "Frontend Development",
+            "Backend Development",
+            "Search Engine Optimization",
+        ],
+    },
 };
 
 export default en;

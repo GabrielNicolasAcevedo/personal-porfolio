@@ -104,6 +104,20 @@ const es = {
             title2: "Habilidades",
         },
     },
+    services: {
+        heading: {
+            first: "Soluciones",
+            highlight: "Digitales",
+            last: "para impulsar tu negocio",
+        },
+        button: "Todos los servicios",
+        items: [
+            "Diseño de interfaces web",
+            "Desarrollo Frontend",
+            "Desarrollo Backend",
+            "Optimización para motores de búsqueda",
+        ],
+    },
 };
 
 export default es;

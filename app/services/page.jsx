@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from 'motion/react'
+import { useLanguage } from "@/components/language/LanguageProvider";
 
 //import swiper react components
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -17,30 +18,29 @@ import {
   MdOutlineArrowOutward, MdArrowRightAlt
 } from "react-icons/md"
 
-const services = [
-  {
-    icon: "/assets/services/design.svg",
-    href: "",
-    title: "Website Interface Design"
-  },
-  {
-    icon: "/assets/services/frontend.svg",
-    href: "",
-    title: "Frontend Development"
-  },
-  {
-    icon: "/assets/services/backend.svg",
-    href: "",
-    title: "Backend Development"
-  },
-  {
-    icon: "/assets/services/seo.svg",
-    href: "",
-    title: "Search Engine Optimization"
-  },
-]
 
 const Services = () => {
+  const { t } = useLanguage();
+
+  const services = [
+    {
+      icon: "/assets/services/design.svg",
+      title: t.services.items[0],
+    },
+    {
+      icon: "/assets/services/frontend.svg",
+      title: t.services.items[1],
+    },
+    {
+      icon: "/assets/services/backend.svg",
+      title: t.services.items[2],
+    },
+    {
+      icon: "/assets/services/seo.svg",
+      title: t.services.items[3],
+    },
+  ];
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -55,12 +55,17 @@ const Services = () => {
         {/** Text */}
         <div className='flex flex-col xl:flex-row justify-between items-start xl:items-center gap-8' >
           {/** Headline */}
-          <h2 className='h2 max-w-[480px] text-left xl:mb-0'>
-            Custom <span className='text-accent'>Web Solutions</span> to Boost Your Business
+          <h2 className="h2 max-w-[480px] text-left xl:mb-0">
+            {t.services.heading.first}{" "}
+            <span className="text-accent">
+              {t.services.heading.highlight}
+            </span>{" "}
+            {t.services.heading.last}
           </h2>
           {/** btn */}
-          <button className='btn btn-lg btn-accent flex gap-2'>
-            All Services <MdArrowRightAlt className='text-2xl' />
+          <button className="btn btn-lg btn-accent flex gap-2">
+            {t.services.button}
+            <MdArrowRightAlt className="text-2xl" />
           </button>
         </div>
 
@@ -71,9 +76,9 @@ const Services = () => {
           breakpoints={{
             640: { slidesPerView: 2 },
             1024: { slidesPerView: 3 },
-          }} 
+          }}
           modules={[Pagination]}
-          pagination={{clickable: true, dynamicBullets: true }}
+          pagination={{ clickable: true, dynamicBullets: true }}
           className='h-[320px]'>
           {services.map((item, index) => {
             return (
@@ -82,7 +87,7 @@ const Services = () => {
                   <div className='flex items-center justify-between mb-12'>
                     <Image src={item.icon} width={48} height={48} alt="" />
                     <div className='w-12 h-12 bg-accent rounded-full flex items-center justify-center cursor-pointer text-2xl hover:rotate-45 transition-all '>
-                      <MdOutlineArrowOutward/>
+                      <MdOutlineArrowOutward />
                     </div>
                   </div>
                   <h5 className='text-[22px] font-medium max-w-[240px] '>
