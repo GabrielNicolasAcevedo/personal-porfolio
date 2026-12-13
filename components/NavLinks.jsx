@@ -40,7 +40,7 @@ const NavLinks = ({ containerStyles }) => {
             key={index}
             href={link.path}
             aria-current={isActive ? "page" : undefined}
-            className={`block text-left text-3xl uppercase font-medium transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${isActive ? "text-accent underline decoration-accent decoration-2 underline-offset-8" : "text-white"}`}>
+            className={`block text-left text-xl uppercase font-medium transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${isActive ? "text-accent underline decoration-accent decoration-2 underline-offset-8" : "text-white"}`}>
             {link.name}
           </Link>
         )

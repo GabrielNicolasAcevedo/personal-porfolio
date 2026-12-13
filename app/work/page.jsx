@@ -109,9 +109,9 @@ const Work = () => {
         opacity: 1,
         transition: { delay: 2.4, duration: 0.4, ease: "easeIn" }
       }}
-      className='h-full min-h-0 min-w-0 flex-1 overflow-hidden py-[clamp(0.25rem,1vh,0.75rem)] sm:py-[clamp(0.375rem,1.25vh,1rem)] md:py-0'
+      className='h-full min-h-0 min-w-0 flex-1 overflow-hidden py-[clamp(0.25rem,1vh,0.75rem)] sm:py-[clamp(0.375rem,1.25vh,1rem)] md:py-0 xl:flex xl:items-center'
     >
-      <div className='container mx-auto grid h-full min-h-0 w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] md:pt-[clamp(0rem,3vh,1.5rem)] xl:pt-[clamp(0rem,4vh,2rem)]'>
+      <div className='container mx-auto grid h-full min-h-0 w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] md:pt-[clamp(0rem,3vh,1.5rem)] xl:h-[min(74vh,44rem)] xl:self-center xl:pt-[clamp(0rem,4vh,2rem)]'>
         {/** Heading */}
         <h2 className='h2 mb-[clamp(0.25rem,1.5vh,0.75rem)] max-w-[600px] text-center !text-[clamp(1.5rem,4vh,2.375rem)] !leading-tight md:text-left xl:mb-4'>
           My <span className='text-accent'>Work</span>
@@ -187,7 +187,7 @@ const Work = () => {
                               </div>
                             </div>
                             {/** Project Img */}
-                            <div className='relative order-1 h-[clamp(3rem,18vh,12rem)] min-h-0 w-full overflow-hidden rounded-lg bg-pink-50/10 sm:h-[clamp(5rem,22vh,14rem)] md:h-[min(45vh,26rem)] xl:order-none xl:h-[min(50vh,32rem)] [@media(max-height:28rem)_and_(max-width:40rem)]:hidden'>
+                            <div className='relative order-1 h-[clamp(3rem,18vh,12rem)] min-h-0 w-full overflow-hidden rounded-lg bg-pink-50/10 sm:h-[clamp(5rem,22vh,14rem)] md:h-[min(45vh,26rem)] xl:order-none xl:h-[min(40vh,30rem)] [@media(max-height:28rem)_and_(max-width:40rem)]:hidden'>
                               <Image
                                 src={project.image}
                                 alt={project.title}
