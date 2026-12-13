@@ -53,7 +53,7 @@ const About = () => {
           </div>
 
           {/** Scroll Area */}
-          <ScrollArea className="h-full min-h-0 w-full min-w-0 mx-auto">
+          <ScrollArea className="h-full min-h-0 w-full min-w-0 mx-auto xl:h-[min(68vh,34rem)] xl:self-center">
             <div className='px-5 pb-6'>
              <div className='max-w-[540px] mx-auto'>
 

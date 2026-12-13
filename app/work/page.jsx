@@ -109,26 +109,26 @@ const Work = () => {
         opacity: 1,
         transition: { delay: 2.4, duration: 0.4, ease: "easeIn" }
       }}
-      className='flex-1 py-4 sm:py-6 md:min-h-0 md:py-0'
+      className='h-full min-h-0 min-w-0 flex-1 overflow-hidden py-[clamp(0.25rem,1vh,0.75rem)] sm:py-[clamp(0.375rem,1.25vh,1rem)] md:py-0'
     >
-      <div className='container mx-auto grid h-full min-h-0 w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(min-content,1fr)] md:grid-rows-[auto_minmax(0,1fr)] md:pt-10 xl:pt-12'>
+      <div className='container mx-auto grid h-full min-h-0 w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] md:pt-[clamp(0rem,3vh,1.5rem)] xl:pt-[clamp(0rem,4vh,2rem)]'>
         {/** Heading */}
-        <h2 className='h2 mb-4 max-w-[600px] sm:mb-6 xl:mb-8'>
+        <h2 className='h2 mb-[clamp(0.25rem,1.5vh,0.75rem)] max-w-[600px] text-center !text-[clamp(1.5rem,4vh,2.375rem)] !leading-tight md:text-left xl:mb-4'>
           My <span className='text-accent'>Work</span>
         </h2>
 
         {/** Tabs */}
         <Tabs
           defaultValue="frontend"
-          className="flex h-full w-full min-w-0 flex-col gap-4 md:min-h-0 xl:gap-5" >
+          className="flex h-full min-h-0 w-full min-w-0 flex-col gap-[clamp(0.375rem,1.25vh,1rem)] md:gap-4 xl:gap-5" >
 
-          <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full min-w-0 !h-auto gap-3">
+          <TabsList className="grid w-full min-w-0 grid-cols-2 gap-[clamp(0.375rem,1vh,0.75rem)] !h-auto sm:grid-cols-4">
             {categories.map((category) => {
               return (
                 <TabsTrigger
                   key={category}
                   value={category}
-                  className=" capitalize border border-white/10 data-active:bg-accent data-active:border-accent data-active:text-white h-[48px] px-6 rounded-full cursor-pointer" >
+                  className="h-[clamp(2rem,6vh,3rem)] min-w-0 cursor-pointer whitespace-nowrap rounded-full border border-white/10 px-2 text-[clamp(0.7rem,1.8vh,1rem)] capitalize leading-tight data-active:border-accent data-active:bg-accent data-active:text-white sm:px-4 md:px-6" >
                   {category === "uiux" ? "UI UX Design" : category}
                 </TabsTrigger>
               )
@@ -136,10 +136,10 @@ const Work = () => {
           </TabsList>
 
           {/** Tabs Content */}
-          <div className='flex h-full w-full min-w-0 flex-1 flex-col md:min-h-0'>
+          <div className='flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden'>
             {categories.map((category) => {
               return (
-                <TabsContent key={category} value={category} className="w-full min-w-0 flex-1 md:min-h-0">
+                <TabsContent key={category} value={category} className="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden">
                   <Swiper
                     modules={[Pagination]}
                     pagination={{
@@ -148,25 +148,25 @@ const Work = () => {
                     }}
                     slidesPerView={1}
                     spaceBetween={30}
-                    className="h-full w-full min-w-0"
+                    className="h-full min-h-0 w-full min-w-0"
                   >
                     {projects.filter((project) => project.category === category).map((project) => {
                       return (
-                        <SwiperSlide key={project.id} className='h-full'>
-                          <div className='grid h-full min-w-0 grid-cols-1 items-center gap-8 md:grid-cols-2 xl:gap-12'>
+                        <SwiperSlide key={project.id} className='h-full min-h-0'>
+                          <div className='grid h-full min-h-0 min-w-0 grid-cols-1 items-center gap-[clamp(0.375rem,1.25vh,1rem)] pb-[clamp(2rem,8vh,3rem)] sm:gap-[clamp(0.5rem,1.5vh,1.25rem)] md:grid-cols-2 md:gap-8 xl:gap-12'>
                             {/** Project Info */}
-                            <div className='w-full max-w-[380px] flex flex-col gap-6 xl:gap-8 xl:pt-6 order-2 xl:order-none'>
+                            <div className='order-2 mx-auto flex min-h-0 w-full max-w-[380px] flex-col items-center gap-[clamp(0.375rem,1.25vh,1rem)] text-center md:mx-0 md:items-start md:text-left xl:order-none xl:gap-8 xl:pt-6'>
                               {/** Title */}
-                              <h3 className='h3'>{project.title}</h3>
+                              <h3 className='h3 w-full text-center !text-[clamp(1rem,3vh,2rem)] !leading-tight md:text-left'>{project.title}</h3>
                               {/** Tech */}
-                              <div className='xl:mb-4 max-w-[300px] min-h-[130px]'>
-                                <p className='mb-4'>Technologies Used</p>
-                                <ul className='flex flex-wrap gap-4'>
+                              <div className='w-full max-w-[300px] min-h-0 xl:mb-4'>
+                                <p className='mb-1 text-[clamp(0.75rem,1.8vh,1rem)]'>Technologies Used</p>
+                                <ul className='flex flex-wrap justify-center gap-[clamp(0.25rem,1vh,0.5rem)] md:justify-start'>
                                   {project.tech.map((item, index) => {
                                     return (
                                       <li
                                         key={index}
-                                        className='flex items-center gap-4 bg-[#a883ff]/13 h-[28px] px-[14px] rounded-full'>
+                                        className='flex min-h-[clamp(1.25rem,3vh,1.75rem)] items-center gap-2 rounded-full bg-[#a883ff]/13 px-3 py-0.5 text-[clamp(0.625rem,1.6vh,0.875rem)] leading-tight whitespace-nowrap'>
                                         {item}
                                       </li>
                                     )
@@ -175,19 +175,19 @@ const Work = () => {
                               </div>
 
                               {/** btns */}
-                              <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-                                <Link href={project.link} className='btn btn-sm btn-accent flex gap-2'>
+                              <div className='grid w-full grid-cols-1 gap-[clamp(0.25rem,1vh,0.5rem)] sm:grid-cols-2'>
+                                <Link href={project.link} className='btn btn-sm btn-accent flex !h-[clamp(2rem,7vh,3.5rem)] w-full min-w-0 gap-2 px-3 text-[clamp(0.75rem,1.8vh,0.9375rem)]'>
                                     <MdArrowOutward className='text-lg' />
                                     <span>Live Projects</span>
                                 </Link>
-                                <Link href={project.github} className='btn btn-sm btn-white flex gap-2'>
+                                <Link href={project.github} className='btn btn-sm btn-white flex !h-[clamp(2rem,7vh,3.5rem)] w-full min-w-0 gap-2 px-3 text-[clamp(0.75rem,1.8vh,0.9375rem)]'>
                                     <FaGithub className='text-lg' />
                                     <span>Live Projects</span>
                                 </Link>
                               </div>
                             </div>
                             {/** Project Img */}
-                            <div className='relative order-1 h-[240px] w-full overflow-hidden rounded-lg bg-pink-50/10 sm:h-[280px] md:h-[min(55vh,520px)] xl:order-none xl:h-[min(60vh,640px)]'>
+                            <div className='relative order-1 h-[clamp(3rem,18vh,12rem)] min-h-0 w-full overflow-hidden rounded-lg bg-pink-50/10 sm:h-[clamp(5rem,22vh,14rem)] md:h-[min(45vh,26rem)] xl:order-none xl:h-[min(50vh,32rem)] [@media(max-height:28rem)_and_(max-width:40rem)]:hidden'>
                               <Image
                                 src={project.image}
                                 alt={project.title}

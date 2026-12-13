@@ -35,20 +35,13 @@ const NavLinks = ({ containerStyles }) => {
         // Determine if the current link matcher the active route
         const isActive = pathname === link.path;
 
-        // Calculate the number of characters in the link name
-        const charLength = link.name.length;
-
-        // Set the line based on character length
-        const lineWidth = charLength > 5 ? "after:w-[120%]" : "after:w-[90%]";
-
         return (
           <Link
             key={index}
             href={link.path}
-            className={`relative text-3xl uppercase font-medium text-white ${isActive &&
-              `after:content-[''] after:block after:absolute after:left-0 after:top-1/2 ${lineWidth} after:bg-accent after:h-[4px] after:-translate-y-1/2 after:z-0`
-              }`}>
-            <span className='relative z-10'>{link.name}</span>
+            aria-current={isActive ? "page" : undefined}
+            className={`block text-left text-3xl uppercase font-medium transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${isActive ? "text-accent underline decoration-accent decoration-2 underline-offset-8" : "text-white"}`}>
+            {link.name}
           </Link>
         )
       })}

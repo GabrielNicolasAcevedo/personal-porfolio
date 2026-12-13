@@ -17,43 +17,44 @@ import {
 
 const Header = () => {
     return (
-        <header className='relative z-40 mt-3 flex h-9 w-full shrink-0 items-center justify-between bg-transparent px-6 xl:hidden'>
-            <div className='container mx-auto'>
-                <div className="flex items-center justify-between">
-                    {/** Logo */}
-                    <Logo />
-                    {/** Nav Mobile - (Sheet Component) */}
-                    <Sheet>
+        <header className='relative z-40 mt-3 flex h-12 w-full shrink-0 items-center justify-between bg-transparent px-2 xl:hidden'>
+            <div className="flex w-full items-center justify-between">
+                {/** Logo */}
+                <Logo />
+                {/** Nav Mobile - (Sheet Component) */}
+                <Sheet>
 
-                        <SheetTrigger className="cursor-pointer text-[30px] text-white">
-                            <CiMenuFries />
-                        </SheetTrigger>
+                    <SheetTrigger
+                        aria-label="Open navigation menu"
+                        className="inline-flex h-12 w-12 cursor-pointer items-center justify-center text-white transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    >
+                        <CiMenuFries className="text-[40px]" />
+                    </SheetTrigger>
 
-                        <SheetContent className="bg-primary border-0 flex flex-col justify-between items-center pt-16 pb-20" side="left">
-                            <SheetHeader>
-                                <SheetTitle>
-                                    <Logo />
-                                </SheetTitle>
+                    <SheetContent className="flex flex-col items-start justify-between border-0 bg-primary px-6 pt-16 pb-12" side="left">
+                        <SheetHeader className="w-full items-start p-0">
+                            <SheetTitle>
+                                <Logo />
+                            </SheetTitle>
 
-                                <SheetDescription className="sr-only">
-                                    Navigation Menu
-                                </SheetDescription>
-                            </SheetHeader>
-                            <NavLinks containerStyles="flex flex-col gap-8 max-w-[100px]" />
-                            <div>
-                                {/** Call to Action */}
-                                <button className='btn btn-lg btn-tertiary mb-16'>
-                                    <div className='flex items-center gap-3'>
-                                        <span>Download CV</span>
-                                        <MdFileDownload className='text-xl' />
-                                    </div>
-                                </button>
-                                <Socials containerStyles="flex items-center justify-center gap-4" iconStyles="bg-accent text-white hover:bg-accent-hover transition w-[40px] h-[40px] text-[20px] flex items-center justify-center rounded-full cursor-pointer" />
-                            </div>
-                        </SheetContent>
+                            <SheetDescription className="sr-only">
+                                Navigation Menu
+                            </SheetDescription>
+                        </SheetHeader>
+                        <NavLinks containerStyles="flex w-full flex-col items-start gap-6" />
+                        <div className="w-full">
+                            {/** Call to Action */}
+                            <button className='btn btn-lg btn-tertiary mb-16'>
+                                <div className='flex items-center gap-3'>
+                                    <span>Download CV</span>
+                                    <MdFileDownload className='text-xl' />
+                                </div>
+                            </button>
+                            <Socials containerStyles="flex items-center justify-start gap-4" iconStyles="bg-accent text-white hover:bg-accent-hover transition w-[40px] h-[40px] text-[20px] flex items-center justify-center rounded-full cursor-pointer" />
+                        </div>
+                    </SheetContent>
 
-                    </Sheet>
-                </div>
+                </Sheet>
             </div>
         </header>
     )
