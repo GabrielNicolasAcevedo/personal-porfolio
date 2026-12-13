@@ -13,8 +13,10 @@ import {
   SelectItem
 } from "@/components/ui/select"
 
-import { HiOutlinePhone, HiOutlineMail } from 'react-icons/hi'
+import { useState } from "react"
+import { HiOutlineCheck, HiOutlineClipboardCopy, HiOutlinePhone, HiOutlineMail } from 'react-icons/hi'
 import { HiOutlineMapPin, HiOutlineArrowLongRight } from 'react-icons/hi2'
+
 
 const services = [
   { label: "Landing Page", value: "uiux" },
@@ -22,7 +24,60 @@ const services = [
   { label: "E-Commerce", value: "ecommerce" },
 ]
 
+
+const ContactItem = ({ icon: Icon, value, type, copied, onCopy }) => {
+  const isCopied = copied === type
+
+  return (
+    <div className="flex items-center gap-4 text-base md:text-lg min-w-0">
+      <Icon className="text-2xl text-accent shrink-0" />
+
+      <button
+        type="button"
+        onClick={() => onCopy(value, type)}
+        className="flex-1 min-w-0 text-left break-all hover:text-accent transition-colors cursor-pointer"
+        title={`Copy ${type}`}
+        aria-label={`Copy ${type}: ${value}`}
+      >
+        {value}
+      </button>
+
+      <button
+        type="button"
+        onClick={() => onCopy(value, type)}
+        aria-label={`Copy ${type}`}
+        title={isCopied ? "Copied successfully!" : `Copy ${type}`}
+        className={`flex-1 min-w-0 text-left break-all cursor-pointer transition-colors ${isCopied ? "text-accent" : "hover:text-accent"
+          }`}
+      >
+        {isCopied
+          ? <HiOutlineCheck className="text-xl text-accent" />
+          : <HiOutlineClipboardCopy className="text-xl" />
+        }
+      </button>
+    </div>
+  )
+}
+
 const Contact = () => {
+
+  const [copied, setCopied] = useState(null);;
+
+  const handleCopy = async (value, type) => {
+    try {
+      await navigator.clipboard.writeText(value)
+
+      setCopied(type)
+
+      setTimeout(() => {
+        setCopied(null)
+      }, 2000)
+    } catch (error) {
+      console.error("Failed to copy:", error)
+    }
+  }
+
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -58,17 +113,21 @@ const Contact = () => {
               {/** Info */}
               <div className='flex flex-col gap-8 mb-6 xl:mb-0'>
 
-                {/** Phone */}
-                <div className='flex items-center gap-4 text-lg'>
-                  <HiOutlinePhone className='text-2xl text-accent shrink-0' />
-                  <span>+54 341 660 3357</span>
-                </div>
+                <ContactItem
+                  icon={HiOutlinePhone}
+                  value="+54 341 660 3357"
+                  type="phone"
+                  copied={copied}
+                  onCopy={handleCopy}
+                />
 
-                {/** Email */}
-                <div className='flex items-center gap-4 text-lg'>
-                  <HiOutlineMail className='text-2xl text-accent shrink-0' />
-                  <span className='break-all'>gabrielacevedodev@gmail.com</span>
-                </div>
+                <ContactItem
+                  icon={HiOutlineMail}
+                  value="gabrielacevedodev@gmail.com"
+                  type="email"
+                  copied={copied}
+                  onCopy={handleCopy}
+                />
 
                 {/** Location */}
                 <div className='flex items-center gap-4 text-lg'>
@@ -80,7 +139,10 @@ const Contact = () => {
 
             {/** Form */}
             <div className='flex-1'>
-              <form className='flex flex-col gap-6 items-start'>
+              <form
+                onSubmit={(e) => e.preventDefault()}
+                className="flex flex-col gap-6 items-start"
+              >
                 {/** First and Last Name */}
                 <div className='flex flex-col xl:flex-row gap-6 w-full'>
                   <div className='w-full'>
