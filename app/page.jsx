@@ -21,16 +21,15 @@ const Home = () => {
         opacity: 1,
         transition: { delay: 2.4, duration: 0.4, ease: "easeIn" }
       }}
-      className="
-       min-h-0 flex-1 min-w-0 items-center py-20 px-5 sm:px-8 xl:px-0 mt-5">
+      className="min-h-0 flex flex-1 items-center min-w-0 px-5 py-12 sm:px-8 sm:py-16 xl:px-0 xl:py-0 mt-5">
 
       {/** Pattern */}
       <Pattern className="overflown-x-hidden" />
 
-      <div className='flex h-full min-h-0 xl:flex-row items-center justify-between min-h-0 w-full'>
+      <div className='grid w-full grid-cols-1 items-center gap-12 xl:grid-cols-2 xl:gap-8'>
 
         {/** Text */}
-        <div className='w-full xl:w-[550px] flex flex-col mb-15 items-center xl:items-start text-center xl:text-left '>
+        <div className='mx-auto flex w-full min-w-0 flex-col items-center text-center xl:mx-0 xl:max-w-[550px] xl:items-start xl:text-left'>
           <h1 className='h1 flex-1 mb-6'>Hi! I'm Gabriel, <br />
             <TypeAnimation
               sequence={["Web Developer", 2000, "Web Designer", 2000]} wrapper='span'
@@ -51,7 +50,7 @@ const Home = () => {
           </button>
 
           {/** Contact Info */}
-          <div className='flex flex-col xl:flex-row xl:items-center gap-4 xl:gap-8 mb-12 xl:mb-0 justify-center items-center'>
+          <div className='mb-12 flex flex-col items-center justify-center gap-4 xl:mb-0 2xl:flex-row 2xl:items-center 2xl:gap-8'>
 
             {/** Phone */}
             <div className='flex items-center gap-3 text-base'>
@@ -77,7 +76,7 @@ const Home = () => {
         </div>
 
         {/** Blob & Image */}
-        <div className="relative z-20 w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] xl:w-[560px] xl:h-[560px] shrink-0">
+        <div className="relative z-20 mx-auto aspect-square w-full max-w-[300px] sm:max-w-[360px] xl:max-w-[560px]">
           {/** Blob */}
           <Blob containerStyles="w-full h-full" />
           {/** Avatar img */}

@@ -22,40 +22,38 @@ const About = () => {
         opacity: 1,
         transition: { delay: 2.4, duration: 0.4, ease: "easeIn" }
       }}
-      className="h-full min-h-0 flex items-center"
+      className="h-full min-h-0"
     >
-      <div className='container mx-auto px-0 m-0'>
-        <div className="flex flex-col xl:flex-row items-center gap-10 w-full h-full min-h-0 mx-auto">
+      <div className='container mx-auto m-0 h-full min-h-0 px-0'>
+        <div className="grid h-full min-h-0 w-full grid-cols-1 grid-rows-[auto_minmax(0,1fr)] items-stretch gap-6 xl:grid-cols-[320px_minmax(0,1fr)] xl:grid-rows-1 xl:items-center xl:gap-10">
 
           {/* Image Wrapper */}
-         <div className="hidden xl:flex flex-col relative w-[320px] h-[496px] shrink-0 " >
-
-            {/** Image & Social Icons */}
-            <div className=' xl:flex flex-col items-center left-5 justify-center w-full h-full pt-14 max-w-[430px] relative'>
+          <div className="relative mx-auto flex w-[160px] flex-col items-center sm:w-[180px] xl:mx-0 xl:w-[320px]">
+            <div className="relative w-full">
               <Image
                 src={avatarImg}
                 width={320}
                 height={496}
                 alt='Gabriel'
-                className='z-20 relative shrink-0' />
+                className='relative z-20 block h-auto w-full' />
 
               {/* Overlay */}
-              <div className="w-full h-20 absolute bg-gradient-to-t from-primary via-primary/90 z-30 left-0 right-0 bottom-0" />
+              <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30 h-12 w-full bg-gradient-to-t from-primary via-primary/90 xl:h-20" />
 
               {/** Blob */}
-              <div className="absolute top-[80px] -left-[60px] z-10 ">
-                <Blob containerStyles="w-100 h-100" />
+              <div className="absolute left-0 top-1/2 z-10 -translate-y-1/2">
+                <Blob containerStyles="h-[160px] w-[160px] sm:h-[180px] sm:w-[180px] xl:h-[320px] xl:w-[320px]" />
               </div>
             </div>
+
             {/** Socials */}
-            <div className='relative z-40 mt-4 flex left-15'>
-            
-              <Socials containerStyles="flex items-center justify-c gap-4 z-40 w-max transform translate-x-[30px]" iconStyles="w-[48px] h-[48px] text-[22px] text-accent hover:text-accent-hover transition-all flex items-center justify-center rounded-full cursor-pointer " />
+            <div className='relative z-40 mt-2 flex xl:mt-4'>
+              <Socials containerStyles="flex items-center justify-center gap-4" iconStyles="w-[48px] h-[48px] text-[22px] text-accent hover:text-accent-hover transition-all flex items-center justify-center rounded-full cursor-pointer " />
             </div>
           </div>
 
           {/** Scroll Area */}
-          <ScrollArea className="w-full xl:flex-1 min-w-0 h-[800px] mx-auto">
+          <ScrollArea className="h-full min-h-0 w-full min-w-0 mx-auto">
             <div className='px-5 pb-6'>
              <div className='max-w-[540px] mx-auto'>
 

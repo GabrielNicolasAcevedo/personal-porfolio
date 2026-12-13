@@ -17,7 +17,7 @@ import {
 
 const Header = () => {
     return (
-        <header className='xl:hidden bg-transparent px-6 flex items-center justify-between w-full h-10 absolute z-40 top-5 inset-x-0'>
+        <header className='relative z-40 mt-3 flex h-9 w-full shrink-0 items-center justify-between bg-transparent px-6 xl:hidden'>
             <div className='container mx-auto'>
                 <div className="flex items-center justify-between">
                     {/** Logo */}
