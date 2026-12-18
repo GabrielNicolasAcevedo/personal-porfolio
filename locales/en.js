@@ -207,6 +207,7 @@ const en = {
         navigation: {
             downloadCV: "Download CV",
         },
-    };
+    }
+}
 
-    export default en;
+export default en;

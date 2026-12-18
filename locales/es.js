@@ -208,6 +208,6 @@ const es = {
         navigation: {
             downloadCV: "Descargar CV",
         },
-    };
-
+    }
+}
     export default es;
