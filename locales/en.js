@@ -168,46 +168,47 @@ const en = {
             },
 
         ],
-        contact: {
-            heading: {
-                first: "Get in",
-                highlight: "Touch",
-            },
-            description: [
-                "I believe great technology starts with understanding people and their businesses.",
-                "I help entrepreneurs turn ideas into modern digital solutions that make a difference.",
-                "Have a project in mind? Let's make it happen.",
-            ],
-            location: "Rosario, Argentina",
-            form: {
-                firstname: "First name",
-                lastname: "Last name",
-                email: "Email",
-                emailPlaceholder: "name@gmail.com",
-                service: "I'm interested in",
-                choose: "Choose here",
-                message: "Message",
-                messagePlaceholder: "Write your message...",
-                send: "Send Message",
-                sending: "Sending...",
-                success: "Your message was sent successfully!",
-                error: "Unable to send your message. Please try again.",
-            },
-            services: {
-                uiux: "Landing Page",
-                webdev: "Web Development",
-                ecommerce: "E-Commerce",
-            },
-            copy: {
-                phone: "Copy phone",
-                email: "Copy email",
-                copied: "Copied successfully!",
-            },
+    },
+    contact: {
+        heading: {
+            first: "Get in",
+            highlight: "Touch",
         },
-        navigation: {
-            downloadCV: "Download CV",
+        description: [
+            "I believe great technology starts with understanding people and their businesses.",
+            "I help entrepreneurs turn ideas into modern digital solutions that make a difference.",
+            "Have a project in mind? Let's make it happen.",
+        ],
+        location: "Rosario, Argentina",
+        form: {
+            firstname: "First name",
+            lastname: "Last name",
+            email: "Email",
+            emailPlaceholder: "name@gmail.com",
+            service: "I'm interested in",
+            choose: "Choose here",
+            message: "Message",
+            messagePlaceholder: "Write your message...",
+            send: "Send Message",
+            sending: "Sending...",
+            success: "Your message was sent successfully!",
+            error: "Unable to send your message. Please try again.",
         },
-    }
+        services: {
+            uiux: "Landing Page",
+            webdev: "Web Development",
+            ecommerce: "E-Commerce",
+        },
+        copy: {
+            phone: "Copy phone",
+            email: "Copy email",
+            copied: "Copied successfully!",
+        },
+    },
+    navigation: {
+        downloadCV: "Download CV",
+    },
 }
+
 
 export default en;

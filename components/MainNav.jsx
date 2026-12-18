@@ -31,7 +31,7 @@ const MainNav = () => {
           className="btn btn-lg btn-tertiary mb-16"
         >
           <div className="flex items-center gap-3">
-            <span>{t.work.navigation.downloadCV}</span>
+            <span>{t.navigation.downloadCV}</span>
             <MdFileDownload className="text-xl" />
           </div>
         </a>
