@@ -81,10 +81,10 @@ const Work = () => {
                       .map((project) => {
                         return (
                           <SwiperSlide key={project.id} className='h-full min-h-0'>
-                            <div className='grid h-full min-h-0 min-w-0 grid-cols-1 items-center gap-[clamp(0.375rem,1.25vh,1rem)] pb-[clamp(2rem,8vh,3rem)] sm:gap-[clamp(0.5rem,1.5vh,1.25rem)] md:grid-cols-2 md:gap-8 xl:gap-12'>
+                            <div className='grid h-full min-h-0 min-w-0 grid-cols-1 items-center gap-[clamp(0.375rem,1.25vh,1rem)] pb-10 sm:gap-[clamp(0.5rem,1.5vh,1.25rem)] md:grid-cols-2 md:gap-8 xl:gap-12'>
 
                               {/** Project Info */}
-                              <div className='order-2 mx-auto flex min-h-0 w-full max-w-[380px] flex-col items-center gap-[clamp(0.375rem,1.25vh,1rem)] text-center md:mx-0 md:items-start md:text-left xl:order-none xl:gap-8 xl:pt-6'>
+                              <div className='order-2 mx-auto flex min-h-0 w-full md:max-w-[460px] xl:max-w-[500px] flex-col items-center gap-[clamp(0.375rem,1.25vh,1rem)] text-center md:mx-0 md:items-start md:text-left xl:order-none xl:gap-4'>
 
                                 {/** Title */}
                                 <h3 className='h3 w-full text-center !text-[clamp(1rem,3vh,2rem)] !leading-tight md:text-left'>

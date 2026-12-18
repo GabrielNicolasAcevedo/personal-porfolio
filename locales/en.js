@@ -136,7 +136,7 @@ const en = {
             {
                 id: 1,
                 category: "frontend",
-                title: "AceGym — Fitness & Gym Landing Page",
+                title: "AceGym — Gym Landing Page",
                 description:
                     "Modern, responsive landing page built with Next.js, TypeScript, and Tailwind CSS. Features smooth scroll navigation, interactive Swiper carousels for classes, pricing tiers, and testimonials, scroll-triggered Motion animations, and direct WhatsApp conversion.",
                 image: "/assets/work/ace-gym-thumb.jpg",
@@ -147,7 +147,7 @@ const en = {
             {
                 id: 2,
                 category: "fullstack",
-                title: "Delivery Fisherton — Full-Stack E-Commerce & Delivery Platform",
+                title: "Delivery Fisherton — E-Commerce & Delivery Platform",
                 description:
                     "End-to-end grocery e-commerce and delivery web application built with React, TypeScript, Node.js, Express, and PostgreSQL. Features Mercado Pago checkout integration, live order tracking map, automated email workflows with Inngest & Brevo, and dedicated admin and delivery rider dashboards.",
                 image: "/assets/work/grocery-delivery-thumb.jpg",
