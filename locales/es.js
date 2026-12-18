@@ -132,80 +132,82 @@ const es = {
         technologies: "Tecnologías utilizadas",
         liveProject: "Ver proyecto",
         sourceCode: "Código fuente",
-        projects: {
-            1: {
-                title: "Landing Page LaunchWave",
-                description: "Página de aterrizaje adaptable para presentar un producto digital.",
+        projects: [
+            {
+                id: 1,
+                category: "frontend",
+                title: "AceGym — Landing Page para Gimnasio",
+                description:
+                    "Landing page moderna y 100% responsiva desarrollada con Next.js, TypeScript y Tailwind CSS. Incluye navegación fluida, carruseles interactivos con Swiper para clases, planes y testimonios, animaciones con Motion y contacto directo por WhatsApp.",
+                image: "/assets/work/ace-gym-thumb.jpg",
+                link: "https://ace-gym-nine.vercel.app/",
+                github: "https://github.com/GabrielNicolasAcevedo/ace-gym",
+                tech: ["Next.js", "TypeScript", "Tailwind CSS", "Motion", "Swiper"],
             },
-            2: {
-                title: "Portfolio Nextfolio",
-                description: "Portfolio moderno para desarrolladores con transiciones animadas.",
+            {
+                id: 2,
+                category: "fullstack",
+                title: "Delivery Fisherton — Plataforma Full-Stack de E-Commerce y Delivery",
+                description:
+                    "Aplicación web integral de comercio electrónico y envíos desarrollada con React, TypeScript, Node.js, Express y PostgreSQL. Incluye integración con Mercado Pago, seguimiento de pedidos en mapa en vivo, correos automatizados con Inngest y Brevo, y paneles dedicados para administradores y repartidores.",
+                image: "/assets/work/grocery-delivery-thumb.jpg",
+                link: "https://market-delivery-mercadopago-7h2y.vercel.app/",
+                github: "https://github.com/GabrielNicolasAcevedo/market-delivery-mercadopago",
+                tech: ["React", "TypeScript", "Node.js", "PostgreSQL", "Mercado Pago"],
             },
-            3: {
-                title: "Panel AuthBoard",
-                description: "Panel Full Stack con autenticación de usuarios y gestión de datos.",
+            {
+                id: 3,
+                category: "frontend",
+                title: "Gabriel Acevedo — Portfolio Web Bilingüe",
+                description:
+                    "Portfolio personal moderno y responsivo desarrollado con Next.js, TypeScript, Tailwind CSS y Shadcn UI. Incluye soporte completo en inglés y español con persistencia de idioma, transiciones animadas con Motion, carruseles interactivos con Swiper y formulario de contacto.",
+                image: "/assets/work/portfolio-thumb.jpg",
+                link: "https://personal-porfolio-ruddy-ten.vercel.app/",
+                github: "https://github.com/GabrielNicolasAcevedo/personal-porfolio",
+                tech: ["Next.js", "TypeScript", "Tailwind CSS", "Motion", "Shadcn UI"],
             },
-            4: {
-                title: "Plataforma ChatSync",
-                description: "Plataforma de mensajería en tiempo real con autenticación de usuarios.",
-            },
-            5: {
-                title: "Diseño de app FlowMobile",
-                description: "Interfaz de aplicación móvil enfocada en la usabilidad.",
-            },
-            6: {
-                title: "Panel FinTrack",
-                description: "Panel financiero para realizar un seguimiento de gastos y presupuestos.",
-            },
-            7: {
-                title: "Identidad Nova Studio",
-                description: "Concepto de identidad visual para una agencia creativa digital.",
-            },
-            8: {
-                title: "Branding Urban Coffee",
-                description: "Concepto de identidad de marca para una cafetería de especialidad.",
-            },
-        },
-    },
-    contact: {
-        heading: {
-            first: "Ponete en",
-            highlight: "Contacto",
-        },
-        description: [
-            "Creo que la buena tecnología comienza por comprender a las personas y sus negocios.",
-            "Ayudo a emprendedores a transformar sus ideas en soluciones digitales modernas que generan un impacto positivo.",
-            "¿Tenés un proyecto en mente? Hagámoslo realidad.",
-        ],
-        location: "Rosario, Argentina",
-        form: {
-            firstname: "Nombre",
-            lastname: "Apellido",
-            email: "Correo electrónico",
-            emailPlaceholder: "nombre@gmail.com",
-            service: "Estoy interesado en",
-            choose: "Seleccioná una opción",
-            message: "Mensaje",
-            messagePlaceholder: "Escribí tu mensaje...",
-            send: "Enviar mensaje",
-            sending: "Enviando...",
-            success: "¡Tu mensaje fue enviado correctamente!",
-            error: "No se pudo enviar el mensaje. Intentá nuevamente.",
-        },
-        services: {
-            uiux: "Landing Page",
-            webdev: "Desarrollo web",
-            ecommerce: "Comercio electrónico",
-        },
-        copy: {
-            phone: "Copiar teléfono",
-            email: "Copiar correo",
-            copied: "¡Copiado correctamente!",
-        },
-    },
-    navigation: {
-        downloadCV: "Descargar CV",
-    },
-};
 
-export default es;
+        ],
+
+        contact: {
+            heading: {
+                first: "Ponete en",
+                highlight: "Contacto",
+            },
+            description: [
+                "Creo que la buena tecnología comienza por comprender a las personas y sus negocios.",
+                "Ayudo a emprendedores a transformar sus ideas en soluciones digitales modernas que generan un impacto positivo.",
+                "¿Tenés un proyecto en mente? Hagámoslo realidad.",
+            ],
+            location: "Rosario, Argentina",
+            form: {
+                firstname: "Nombre",
+                lastname: "Apellido",
+                email: "Correo electrónico",
+                emailPlaceholder: "nombre@gmail.com",
+                service: "Estoy interesado en",
+                choose: "Seleccioná una opción",
+                message: "Mensaje",
+                messagePlaceholder: "Escribí tu mensaje...",
+                send: "Enviar mensaje",
+                sending: "Enviando...",
+                success: "¡Tu mensaje fue enviado correctamente!",
+                error: "No se pudo enviar el mensaje. Intentá nuevamente.",
+            },
+            services: {
+                uiux: "Landing Page",
+                webdev: "Desarrollo web",
+                ecommerce: "Comercio electrónico",
+            },
+            copy: {
+                phone: "Copiar teléfono",
+                email: "Copiar correo",
+                copied: "¡Copiado correctamente!",
+            },
+        },
+        navigation: {
+            downloadCV: "Descargar CV",
+        },
+    };
+
+    export default es;

@@ -10,6 +10,7 @@ const translations = { en, es };
 const LanguageContext = createContext(null);
 
 export const LanguageProvider = ({ children }) => {
+    
     const [language, setLanguage] = useState("en");
 
     // Restore the visitor's saved language
